@@ -26,7 +26,19 @@ function calculateOvertimePay(hourlyRate, hoursWorked) {
         return 0;
     }
 }
-// Test for second function
+/* Test for second function
 console.log(calculateOvertimePay(employees[0].hourlyRate, employees[0].hoursWorked))
 console.log(calculateOvertimePay(employees[1].hourlyRate, employees[1].hoursWorked))
 console.log(calculateOvertimePay(employees[2].hourlyRate, employees[2].hoursWorked))
+*/
+//Gross Pay Function
+function calculateGrossPay(hourlyRate, hoursWorked) {
+  return calculateBasePay(hourlyRate, hoursWorked)
+       + calculateOvertimePay(hourlyRate, hoursWorked);
+}
+
+// Taxes Function
+function calculateTaxes(grossPay) {
+    return grossPay - (grossPay * 0.15)
+}
+
