@@ -42,3 +42,19 @@ function calculateTaxes(grossPay) {
     return grossPay - (grossPay * 0.15)
 }
 
+function processPayroll(employee) {
+    for (let employee of employees) {
+        const base = calculateBasePay(employee.hourlyRate, employee.hoursWorked)
+        const overTime = calculateOvertimePay(employee.hourlyRate, employee.hoursWorked)
+        const gross = calculateGrossPay(employee.hourlyRate, employee.hoursWorked)
+        const netPay = calculateTaxes(gross)
+
+        console.log(`${employee.name}`)
+        console.log(`  Base Pay   : ${base}`)
+        console.log(`  Overtime   : ${overTime}`)
+        console.log(`  Gross Pay  : ${gross}`)
+        console.log(`  Net Pay    : ${netPay}`)
+    } 
+}
+
+processPayroll(employees)
